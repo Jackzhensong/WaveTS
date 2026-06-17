@@ -1,0 +1,28 @@
+import argparse
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--dataset', '-d', default='ABIDE', type=str)
+parser.add_argument('--device', default='cuda', type=str)
+# parser.add_argument('--save_result', '-s', action='store_true')
+parser.add_argument('--data_root', default='/home/zhenjie/brain/data/', type=str)
+parser.add_argument('--seed', type=int, default=42, help='Random seed.')
+parser.add_argument('--batch_size', default=64, type=int)
+parser.add_argument('--epochs', type=int, default=1,help='Number of epochs to train.')
+parser.add_argument('--train_set', type=float, default=0.7)
+parser.add_argument('--val_set', type=float, default=0.1)
+parser.add_argument('--hidden', '-H', type=int, default=64)
+parser.add_argument('--dropout', type=float, default=0.5)
+parser.add_argument('--wd', type=float, default=0.0001)
+parser.add_argument('--lr', type=float, default=0.001)
+parser.add_argument('--kfold', default=5, type=int)
+parser.add_argument('--runs', default=1, type=int)
+parser.add_argument('--drop_last', action='store_true', default=False, help='')
+parser.add_argument('--stratify', action='store_true', default=True, help='')
+parser.add_argument('--model', default='BrainWT', type=str, help='model name')
+
+parser.add_argument('--threshold', type=float, default=0.2)
+parser.add_argument('--m', default=2, type=int, help='decomposition scale.')
+parser.add_argument('--wavelet', type=str, default='morl')
+parser.add_argument('--k', type=float, default=0.2, help='pooling ratio.')
+parser.add_argument('--tr', default=1, type=int, help='repetition time')
